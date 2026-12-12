@@ -49,3 +49,15 @@ cover these paths alongside the web index page (WEB, 200).
   (valid image 200, wrong format and failed fetch 400). Prevent all real
   outbound calls and confine writes to the disposable fixture.
 - CONTROL changes an expected success code and must fail the run.
+
+## Python support decision
+
+Requests 2.33.0 requires Python 3.10 or later. Flask 3.1.3 and Werkzeug
+3.1.9 require 3.9 or later, as does PyJWT 2.15.0. Both candidates raise
+the advertised minimum from 3.8 to 3.10. Update the README badge and
+prerequisites together. Leave CI on 3.11 and the Alpine image on 3.13.
+Run the same cases at the new minimum, on 3.11 and on 3.13. Keep any
+unavailable environment open. Only the owner can accept dropping 3.8
+and 3.9 after checking consumers. If an older interpreter is required,
+retain the previous dependency set and its outstanding advisories pending
+a separate compatibility plan. Revert the documentation with the pins.
