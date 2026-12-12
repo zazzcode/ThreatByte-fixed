@@ -1,7 +1,7 @@
 # ThreatByte
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/Docker-Available-blue)](https://www.docker.com/)
 
 ![OpenGrep SAST](https://github.com/anotherik/ThreatByte/actions/workflows/sast-opengrep.yml/badge.svg?branch=main)
@@ -43,7 +43,7 @@ The ThreatByte application aims to represent a simple online file-storing and sh
 
 ## 🛠️ Requirements
 
-- Python 3.10 or later
+- A maintained Python release, 3.11 or later. The container uses Python 3.13.
 - SQLite
 
 ## 🖥️ Running ThreatByte Locally
