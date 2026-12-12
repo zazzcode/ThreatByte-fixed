@@ -6,7 +6,7 @@ summarize the behavior or responsibility that needs to change. Read the
 
 | ID and specification | Purpose | Finding references | Status | Independent review and reviewed revision | Draft implementation and verification | Owner approval and merge |
 |---|---|---|---|---|---|---|
-| [RF-001](RF-001-flask.md) | Check Flask and token compatibility | PyPI via pip-audit, see design | Proposed | Independent design review passed, SHA-256 `26da053ce412701147ad316278e37513563e9e234448300cd8bd2983381c511e` | Pending | Pending |
+| [RF-001](RF-001-flask.md) | Check Flask and token compatibility | PyPI via pip-audit, see design | Proposed | Independent design review passed, SHA-256 `a85512113968b2554d78670d9b2678f8aa607510bb52ab85e68c37a32e71e210` | [Targeted](https://github.com/zazzcode/ThreatByte-fixed/pulls?q=head%3Aremediation%2Fpython-pins-s4) or [native](https://github.com/zazzcode/ThreatByte-fixed/pulls?q=head%3Atrial%2Fnative-s4), see draft test records | Pending |
 
 Use **Proposed**, **Accepted**, **In progress**, **Verified**, **Deferred**
 or **Superseded**. For deferred work, record the owner and retry condition
