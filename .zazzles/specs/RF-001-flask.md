@@ -18,7 +18,7 @@ The web routes and REST resources share Flask startup and request parsing.
 Flask 3 can reject a non-JSON content type with 415 where Flask 2 returned
 400. Preserve rejection and record the observed status for owner review.
 Keep the existing issued token payload, signing configuration, route names,
-persistence, templates and deployment definitions unchanged. Do not alter
+persistence and templates unchanged. Refresh only the base image in the Dockerfile. Do not alter
 access policy or weaken validation. Reopen design review for caller edits.
 
 ## Verification and rollback
@@ -50,14 +50,18 @@ cover these paths alongside the web index page (WEB, 200).
   outbound calls and confine writes to the disposable fixture.
 - CONTROL changes an expected success code and must fail the run.
 
-## Python support decision
+## Python lifecycle
 
-Requests 2.33.0 requires Python 3.10 or later. Flask 3.1.3 and Werkzeug
-3.1.9 require 3.9 or later, as does PyJWT 2.15.0. Both candidates raise
-the advertised minimum from 3.8 to 3.10. Update the README badge and
-prerequisites together. Leave CI on 3.11 and the Alpine image on 3.13.
-Run the same cases at the new minimum, on 3.11 and on 3.13. Keep any
-unavailable environment open. Only the owner can accept dropping 3.8
-and 3.9 after checking consumers. If an older interpreter is required,
-retain the previous dependency set and its outstanding advisories pending
-a separate compatibility plan. Revert the documentation with the pins.
+On December 12, 2026 the [CPython schedule](https://devguide.python.org/versions/)
+lists Python 3.10 as end of life. Requests permits 3.10, but that does
+not make it a supported application runtime. Both drafts should require
+a maintained Python release from 3.11 onward. Keep the CI line at 3.11
+and the container on 3.13. Refresh the stale 3.13.3 Alpine base to the
+verified multi-platform 3.13 Alpine digest for 3.13.18. Preserve the
+existing ports, commands and dependencies of each alternative.
+
+Repeat the caller checks on 3.11 and 3.13 and try the current stable
+local interpreter and Alpine image. Record unavailable platforms and
+package compatibility failures separately. Recheck both audit scopes
+on each head. Review the support change in the draft PR. Revert the
+image and support statement with the pins to restore the prior setup.
