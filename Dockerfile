@@ -1,5 +1,5 @@
 # Use an official Python runtime as a parent image
-FROM python:3.13.3-alpine
+FROM python:3.13-alpine@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d
 # Set the working directory in the container
 WORKDIR /app
 # Copy the dependencies file to the working directory
