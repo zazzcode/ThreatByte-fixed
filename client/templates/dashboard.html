@@ -61,7 +61,7 @@
             <div class="search-container">
                 <div class="search-bar">
                     <form action="{{ url_for('dashboard') }}" method="GET">
-                        <input type="text" name="search" placeholder="Search files..." value="{{ search_query | safe }}">
+                        <input type="text" name="search" placeholder="Search files..." value="{{ search_query }}">
                     </form>
                 </div>
             </div>

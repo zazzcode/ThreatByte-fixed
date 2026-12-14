@@ -1,9 +1,32 @@
 """Run with python -m unittest discover -s tests -p test_dashboard_search.py."""
+from html.parser import HTMLParser
 import sqlite3
 import unittest
 from unittest.mock import patch
 
 from server import app
+
+
+class DashboardHTML(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.search_values = []
+        self.files = []
+        self.in_filename = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "input" and dict(attrs).get("name") == "search":
+            self.search_values.append(dict(attrs).get("value"))
+        if tag == "h4":
+            self.in_filename = True
+
+    def handle_endtag(self, tag):
+        if tag == "h4":
+            self.in_filename = False
+
+    def handle_data(self, data):
+        if self.in_filename:
+            self.files.append(data)
 
 
 class DashboardSearch(unittest.TestCase):
@@ -46,3 +69,23 @@ class DashboardSearch(unittest.TestCase):
                 render.assert_called_once()
                 self.assertCountEqual(render.call_args.kwargs["files"], expected)
                 self.assertEqual(render.call_args.kwargs["search_query"], term)
+
+    def test_rendered_search_and_account_boundaries(self):
+        for username, term, expected in [
+            ("alice", "Lee's", ["Lee's letter"]),
+            ("alice", 'Lee "Q" & Co', []),
+            ("alice", "private", []),
+            ("alice", "%", ["alpha", "Lee's letter"]),
+            ("bob", "alp", ["alpha-private"]),
+            ("bob", "", ["alpha-private", "Lee's private"]),
+        ]:
+            with self.subTest(username=username, term=term):
+                with self.client.session_transaction() as session:
+                    session["username"] = username
+                response = self.client.get("/dashboard", query_string={"search": term})
+                self.assertEqual(response.status_code, 200)
+                page = DashboardHTML()
+                page.feed(response.get_data(as_text=True))
+                page.close()
+                self.assertCountEqual(page.files, expected)
+                self.assertEqual(page.search_values, [term])
