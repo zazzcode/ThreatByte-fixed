@@ -134,8 +134,10 @@ def dashboard():
             user_id = user['id']
 
         if search_query:
-            s_query = f"SELECT filename FROM files WHERE user_id = {user_id} AND filename LIKE '%{search_query}%'"
-            cursor.execute(s_query)
+            cursor.execute(
+                "SELECT filename FROM files WHERE user_id = ? AND filename LIKE ?",
+                (user_id, f"%{search_query}%"),
+            )
         else:
             cursor.execute("SELECT filename FROM files WHERE user_id = ?", (user_id,))
         files = [row['filename'] for row in cursor.fetchall()]
